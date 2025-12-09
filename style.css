@@ -1,0 +1,195 @@
+/* Base styles */
+body {
+    background: linear-gradient(25deg, #283618, #606c38 50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: sans-serif;
+    padding: 10px;
+}
+
+.container {
+    background-color: #eee9e9;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 500px; /* ensures proper scaling on large screens */
+}
+
+/* Title */
+.title {
+    font-size: 30px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Stopwatch container */
+.stopwatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Timer display */
+.timer {
+    font-size: 40px;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+    animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.05);
+    }
+}
+
+.timer span {
+    width: 90px; /* reduced for mobile */
+    display: inline-block;
+    text-align: center;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    flex-wrap: wrap; /* allows buttons to wrap on smaller screens */
+    gap: 10px;
+    justify-content: center;
+}
+
+button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    background-color: #606c38;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+    flex: 1 1 40%; /* allows flexible width */
+    min-width: 100px; /* prevents buttons from getting too small */
+}
+
+button:hover {
+    background-color: #283618;
+}
+
+/* Lap section */
+.lap-title {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.laps {
+    width: 100%;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    max-height: 200px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+}
+
+li {
+    padding: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+li span {
+    font-weight: 700;
+}
+
+/* Screenshot button */
+#screenshotBtn {
+    margin-top: 10px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    background-color: #606c38;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    max-width: 300px;
+    transition: background-color 0.3s ease-in-out;
+}
+
+#screenshotBtn:hover {
+    background-color: #283618;
+}
+
+/* Responsive adjustments */
+
+/* Tablets */
+@media (max-width: 768px) {
+    .timer {
+        font-size: 32px;
+        padding: 15px;
+    }
+
+    .timer span {
+        width: 70px;
+    }
+
+    button {
+        flex: 1 1 45%;
+        padding: 0.65rem 1rem;
+        font-size: 0.95rem;
+    }
+
+    .title {
+        font-size: 26px;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    .timer {
+        font-size: 26px;
+        padding: 12px;
+    }
+
+    .timer span {
+        width: 50px;
+        font-size: 1.2rem;
+    }
+
+    .controls {
+        gap: 8px;
+    }
+
+    button {
+        flex: 1 1 100%;
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+    }
+
+    .title {
+        font-size: 22px;
+    }
+
+    .lap-title {
+        font-size: 1.2rem;
+    }
+}
